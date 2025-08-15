@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía del Moderador · Simposio de IA — DICUNOC</title>
+  <meta name="description" content="Guía profesional para moderar el Simposio de Inteligencia Artificial organizado por DICUNOC: metodología, cuestionario previo, preguntas de debate, checklist y herramientas administrativas." />
+  <style>
+    /* ======= Diseño profesional oscuro minimalista ======= */
+    :root{
+      --bg:#0b1020; --bg-2:#0e1427; --panel:#0b1220; --ink:#e6eaf2; --muted:#a6b0c0; --line:#1f2a40; --brand:#22d3ee; --brand-2:#3b82f6;
+      --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444; --info:#38bdf8; --card:#0a1222; --shadow:0 12px 40px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.08), transparent 40%),
+                         radial-gradient(900px 600px at 100% 0%, rgba(59,130,246,.08), transparent 40%),
+                         linear-gradient(180deg,var(--bg),var(--bg-2));
+         color:var(--ink); font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    a{color:var(--brand-2)}
+    .app{display:grid; grid-template-columns:260px 1fr; min-height:100vh}
+    .side{position:sticky; top:0; height:100vh; padding:18px; border-right:1px solid var(--line); background:linear-gradient(180deg,#0b1324,#0a1222)}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .logo .dot{width:10px;height:10px;border-radius:50%; background:linear-gradient(45deg,var(--brand),var(--brand-2)); box-shadow:0 0 12px rgba(34,211,238,.6)}
+    .nav{margin-top:18px; display:flex; flex-direction:column; gap:6px}
+    .nav a{display:flex; align-items:center; gap:8px; padding:10px 12px; color:var(--ink); text-decoration:none; border-radius:10px; border:1px solid transparent}
+    .nav a:hover{background:#0f1931; border-color:#162544}
+    .nav a.active{background:linear-gradient(90deg,rgba(34,211,238,.13),rgba(59,130,246,.13)); border-color:#1e2b49}
+
+    .head{display:flex; align-items:center; justify-content:space-between; padding:18px 22px; position:sticky; top:0; background:rgba(11,16,32,.8); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); z-index:5}
+    .head h1{margin:0; font-size:22px; letter-spacing:.2px}
+    .head .toolbar{display:flex; gap:8px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; background:#0f1931; color:var(--ink); border:1px solid #182642; cursor:pointer}
+    .btn:hover{border-color:#264169}
+    .btn.primary{background:linear-gradient(90deg,#00c6ff,#0072ff); border:none}
+    .btn.ghost{background:transparent}
+
+    .wrap{padding:22px; display:grid; gap:16px}
+    .card{background:linear-gradient(180deg,#0d1428,#0a1222); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+    .card>.inner{padding:18px 20px}
+    h2{margin:0 0 8px 0; font-size:20px}
+    h3{margin:12px 0 8px 0; font-size:16px}
+    p{margin:8px 0}
+    ul{margin:8px 0 0 18px}
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+    .grid{display:grid; gap:16px}
+    .two{grid-template-columns:1fr 1fr}
+    @media (max-width: 980px){.app{grid-template-columns:1fr} .side{position:relative; height:auto} .two{grid-template-columns:1fr}}
+
+    .note{border-left:3px solid var(--info); background:#071021; border-radius:10px; padding:10px 12px}
+    .pill{border:1px solid var(--line); border-radius:999px; padding:6px 9px; color:var(--muted); background:#0f1931}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace; background:#0f1931; border:1px solid var(--line); padding:2px 6px; border-radius:6px}
+
+    .checklist li{list-style:none}
+    .checklist input{transform:translateY(2px); margin-right:8px}
+
+    .footer{margin:8px 0 28px; text-align:center; color:var(--muted)}
+    .credit{margin-top:4px; font-size:12px}
+    .cta{display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Bloques editables */
+    .editable[contenteditable="true"]{outline:2px dashed rgba(255,255,255,.18); outline-offset:6px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="logo"><span class="dot"></span> Simposio IA · <span class="muted">DICUNOC</span></div>
+      <nav class="nav" id="nav">
+        <a href="#objetivo" class="active">1. Objetivo</a>
+        <a href="#rol">2. Rol del moderador</a>
+        <a href="#metodologia">3. Metodología</a>
+        <a href="#cuestionario">4. Cuestionario previo</a>
+        <a href="#preguntas">5. Preguntas de debate</a>
+        <a href="#bitacora">6. Bitácora (uso)</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#cierre">7. Cierre</a>
+        <a href="#enlace">Enlace NotebookLM</a>
+      </nav>
+      <div style="margin-top:16px" class="muted small">Documento vivo. Use los controles para editar, exportar o imprimir.</div>
+    </aside>
+
+    <main>
+      <div class="head">
+        <h1>Guía del Moderador — Simposio de Inteligencia Artificial <span class="pill">DICUNOC</span></h1>
+        <div class="toolbar cta">
+          <button class="btn" id="toggle-edit">Habilitar edición</button>
+          <button class="btn" id="btn-export">Exportar JSON</button>
+          <label class="btn" for="file-import" style="cursor:pointer">Importar JSON<input id="file-import" type="file" accept="application/json" style="display:none"></label>
+          <button class="btn primary" id="btn-print">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- 1 Objetivo -->
+        <section id="objetivo" class="card"><div class="inner editable" data-key="objetivo">
+          <h2>1) Objetivo del evento</h2>
+          <p>Reunir a los directores de universidades de Quetzaltenango para compartir, discutir y proyectar el estado actual y futuro de la implementación de la Inteligencia Artificial (IA) en la educación superior, bajo la coordinación del <strong>Departamento de Investigación del CUNOC (DICUNOC)</strong>.</p>
+        </div></section>
+
+        <!-- 2 Rol -->
+        <section id="rol" class="card"><div class="inner editable" data-key="rol">
+          <h2>2) Rol del moderador</h2>
+          <ul>
+            <li>Representar institucionalmente a la DICUNOC.</li>
+            <li>Conducir el evento garantizando la participación equitativa de todos los panelistas.</li>
+            <li>Presentar un resumen de los resultados del cuestionario previo.</li>
+            <li>Facilitar el debate y enfocar las discusiones hacia propuestas concretas.</li>
+          </ul>
+        </div></section>
+
+        <!-- 3 Metodología -->
+        <section id="metodologia" class="card"><div class="inner editable" data-key="metodologia">
+          <h2>3) Metodología con cuestionario previo</h2>
+          <h3>Fase 1 — Preparación (2–3 semanas antes)</h3>
+          <ul>
+            <li>Definir los objetivos del cuestionario.</li>
+            <li>Diseñar preguntas cerradas (estadísticas) y abiertas (experiencias y retos).</li>
+            <li>Enviar el cuestionario con carta oficial de la DICUNOC.</li>
+            <li>Fecha límite sugerida: 7 días antes del evento.</li>
+            <li>Plataforma sugerida: Google Forms o documento Word.</li>
+          </ul>
+          <h3>Fase 2 — Recolección y análisis (1–2 semanas antes)</h3>
+          <ul>
+            <li>Consolidar respuestas.</li>
+            <li>Clasificar datos en cuantitativos (gráficos) y cualitativos (citas/ejemplos).</li>
+            <li>Preparar diapositivas para la apertura del panel.</li>
+          </ul>
+          <h3>Fase 3 — Presentación y debate (día del evento)</h3>
+          <ul>
+            <li>Abrir con reconocimiento a la DICUNOC.</li>
+            <li>Presentar resultados consolidados (5–8 minutos).</li>
+            <li>Dirigir preguntas personalizadas según respuestas previas.</li>
+            <li>Cerrar con resumen y llamado a la acción.</li>
+          </ul>
+        </div></section>
+
+        <!-- 4 Cuestionario -->
+        <section id="cuestionario" class="card"><div class="inner editable" data-key="cuestionario">
+          <h2>4) Cuestionario previo</h2>
+          <div class="note">Sugerencia: convertir este cuestionario en Google Forms para tabular automáticamente y generar gráficos para la apertura.</div>
+          <h3>Bloque A — Identificación</h3>
+          <ol>
+            <li>Universidad.</li>
+            <li>Nombre y cargo del representante.</li>
+          </ol>
+          <h3>Bloque B — Estado actual</h3>
+          <ol start="3">
+            <li>Áreas donde aplica IA (selección múltiple): Docencia, Investigación, Gestión, Extensión, Otra.</li>
+            <li>IA en la malla curricular: Transversal, Asignaturas específicas, En plan, No considerado.</li>
+            <li>Políticas éticas: Sí, No, En desarrollo.</li>
+          </ol>
+          <h3>Bloque C — Experiencias</h3>
+          <ol start="6">
+            <li>Proyecto emblemático de IA.</li>
+            <li>Impacto en estudiantes, docentes o procesos.</li>
+          </ol>
+          <h3>Bloque D — Capacitación</h3>
+          <ol start="8">
+            <li>Capacitación brindada (marcar): Talleres, Cursos, Diplomados, Ninguna.</li>
+            <li>Competencias a fortalecer.</li>
+          </ol>
+          <h3>Bloque E — Retos y visión</h3>
+          <ol start="10">
+            <li>Retos para integrar IA: Recursos, Capacitación, Cultura, Políticas, Otros.</li>
+            <li>Visión a 5 años.</li>
+          </ol>
+          <h3>Bloque F — Colaboración</h3>
+          <ol start="12">
+            <li>Interés en red interuniversitaria coordinada por DICUNOC (Sí/No).</li>
+            <li>Iniciativa conjunta propuesta.</li>
+          </ol>
+        </div></section>
+
+        <!-- 5 Preguntas debate -->
+        <section id="preguntas" class="card"><div class="inner editable" data-key="preguntas">
+          <h2>5) Preguntas clave para el debate</h2>
+          <ul>
+            <li>¿Cuál ha sido el proyecto más innovador de IA en su institución y por qué?</li>
+            <li>¿Qué impacto medible ha generado (aprendizajes, eficiencia, calidad, tiempo)?</li>
+            <li>¿Cómo se capacita al personal para un uso ético y responsable de la IA?</li>
+            <li>¿Qué barreras enfrentan actualmente y cómo las están abordando?</li>
+            <li>¿Cuál es la visión a 5 años del rol de la IA en su universidad?</li>
+            <li>¿Qué compromisos concretos puede asumir hoy su institución para colaborar en red?</li>
+          </ul>
+        </div></section>
+
+        <!-- 6 Bitácora -->
+        <section id="bitacora" class="card"><div class="inner editable" data-key="bitacora">
+          <h2>6) Bitácora de trabajo (uso recomendado)</h2>
+          <p>Se cuenta con una página de <strong>Bitácora de Trabajo</strong> para registrar actividades, resultados, horas y estado; filtrar, exportar a CSV/JSON, importar y guardar en <span class="pill">localStorage</span>. Úsela para coordinación interna y seguimiento post-evento.</p>
+          <ul>
+            <li>Campos: fecha, participante, universidad, rol, categoría, actividad, resultados, horas, estado, observaciones.</li>
+            <li>Herramientas: filtros, exportar/importar, imprimir, edición.</li>
+          </ul>
+        </div></section>
+
+        <!-- Checklist -->
+        <section id="checklist" class="card"><div class="inner">
+          <h2>Checklist del moderador</h2>
+          <ul class="checklist" id="todo">
+            <li><label><input type="checkbox"> Carta oficial DICUNOC lista y enviada</label></li>
+            <li><label><input type="checkbox"> Cuestionario creado (Forms/Word) y distribuido</label></li>
+            <li><label><input type="checkbox"> Fecha límite definida y recordatorios enviados</label></li>
+            <li><label><input type="checkbox"> Respuestas consolidadas y analizadas</label></li>
+            <li><label><input type="checkbox"> Diapositivas de resultados preparadas</label></li>
+            <li><label><input type="checkbox"> Preguntas personalizadas por institución</label></li>
+            <li><label><input type="checkbox"> Bitácora configurada para el equipo</label></li>
+            <li><label><input type="checkbox"> Guion de apertura/cierre verificado</label></li>
+          </ul>
+        </div></section>
+
+        <!-- Cierre -->
+        <section id="cierre" class="card"><div class="inner editable" data-key="cierre">
+          <h2>7) Cierre del simposio</h2>
+          <ul>
+            <li>Resumen de coincidencias y diferencias detectadas.</li>
+            <li>Retos comunes y propuestas viables.</li>
+            <li>Propuesta formal: <strong>Red Interuniversitaria de IA en Quetzaltenango</strong> coordinada por DICUNOC.</li>
+            <li>Agradecimientos y próximos pasos.</li>
+          </ul>
+        </div></section>
+
+        <!-- Enlace -->
+        <section id="enlace" class="card"><div class="inner">
+          <h2>Enlace NotebookLM</h2>
+          <p>Acceda al cuaderno de apoyo con materiales y notas del simposio:</p>
+          <p><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://notebooklm.google.com/notebook/1f4076ad-b1d2-4a7a-ba20-f90840f829cf">Abrir NotebookLM ↗</a></p>
+        </div></section>
+
+        <section class="card"><div class="inner footer">
+          <div>Guía del Moderador — Simposio de IA · DICUNOC</div>
+          <div class="credit">Diseñado por el <strong>Dr. José Rodolfo Chávez Mejía</strong>. <strong>Derechos reservados 2025.</strong></div>
+        </div></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ======= Utilidades de documento vivo =======
+    const KEY = 'guia_dicunoc_pro_v1';
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
+    let state = load();
+
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {} }catch(e){ return {} } }
+    function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+    function applyState(){
+      $$('.editable').forEach(el => { const k = el.dataset.key; if(state[k]) el.innerHTML = state[k]; });
+      const todo = state.todo || []; $$('#todo input[type="checkbox"]').forEach((cb,i)=> cb.checked = !!todo[i]);
+    }
+    function collectState(){
+      $$('.editable').forEach(el => { const k = el.dataset.key; state[k] = el.innerHTML; });
+      state.todo = $$('#todo input[type="checkbox"]').map(cb => cb.checked);
+      save();
+    }
+    function toggleEdit(){
+      const on = document.body.dataset.edit === '1'; const next = !on; document.body.dataset.edit = next ? '1' : '0';
+      $$('.editable').forEach(el => el.setAttribute('contenteditable', next ? 'true' : 'false'));
+      $('#toggle-edit').textContent = next ? 'Bloquear edición' : 'Habilitar edición';
+      if(!next) collectState();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyState();
+      $('#toggle-edit').addEventListener('click', toggleEdit);
+      $('#btn-export').addEventListener('click', () => {
+        collectState(); const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'guia_dicunoc_pro.json'; a.click();
+        setTimeout(()=> URL.revokeObjectURL(a.href), 3000);
+      });
+      $('#file-import').addEventListener('change', e => {
+        const f = e.target.files?.[0]; if(!f) return; const r = new FileReader(); r.onload = () => { try {
+          state = JSON.parse(r.result); applyState(); save(); alert('Importación exitosa');
+        } catch(err){ alert('No se pudo importar: '+ err.message) } }; r.readAsText(f); e.target.value='';
+      });
+      $('#btn-print').addEventListener('click', () => window.print());
+
+      // Navegación activa
+      const links = $$('#nav a');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ links.forEach(a=> a.classList.toggle('active', a.getAttribute('href') === '#'+e.target.id)); }
+        });
+      }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+      ['objetivo','rol','metodologia','cuestionario','preguntas','bitacora','checklist','cierre','enlace']
+        .forEach(id=>{ const sec = document.getElementById(id); if(sec) obs.observe(sec); });
+    });
+  </script>
+</body>
+</html>
